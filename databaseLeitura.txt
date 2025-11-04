@@ -1,0 +1,81 @@
+CREATE DATABASE leitura;
+USE leitura;
+DROP DATABASE leitura;
+
+
+CREATE TABLE usuario(
+	id_usuario INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(45),
+    email VARCHAR(50) UNIQUE, 
+    senha VARCHAR(25),
+    idade INT NOT NULL
+);
+
+CREATE TABLE registroLivro(
+	id_registro INT PRIMARY KEY AUTO_INCREMENT,
+    titulo VARCHAR(50),
+    autor VARCHAR(45),
+    genero VARCHAR(25),
+    total_pag INT,
+    tempo_leitura INT,
+    nota INT,
+    resenha VARCHAR(550)
+);
+
+
+INSERT INTO usuario (nome, email, senha, idade) 
+VALUES 
+('Ana Santos', 'ana.santos23@example.com', 'ana123', 28),
+('Bruno Oliveira', 'bruno.oliveira35@example.com', 'bruno123', 35),
+('Camila Pereira', 'camila.pereira22@example.com', 'camila123', 22),
+('Daniel Costa', 'daniel.costa41@example.com', 'daniel123', 41),
+('Eduardo Alves', 'eduardo.alves30@example.com', 'eduardo123', 30),
+('Fernanda Ribeiro', 'fernanda.ribeiro27@example.com', 'fernanda123', 27),
+('Gustavo Lima', 'gustavo.lima33@example.com', 'gustavo123', 33),
+('Helena Moreira', 'helena.moreira45@example.com', 'helena123', 45),
+('Igor Fernandes', 'igor.fernandes19@example.com', 'igor123', 19),
+('Juliana Rocha', 'juliana.rocha38@example.com', 'juliana123', 38),
+('Kaio Martins', 'kaio.martins24@example.com', 'kaio123', 24),
+('Larissa Carvalho', 'larissa.carvalho29@example.com', 'larissa123', 29),
+('Marcelo Dias', 'marcelo.dias52@example.com', 'marcelo123', 52),
+('Natália Azevedo', 'natalia.azevedo26@example.com', 'natalia123', 26),
+('Otávio Nunes', 'otavio.nunes47@example.com', 'otavio123', 47),
+('Patrícia Gomes', 'patricia.gomes31@example.com', 'patricia123', 31),
+('Rafael Sousa', 'rafael.sousa21@example.com', 'rafael123', 21),
+('Sabrina Teixeira', 'sabrina.teixeira36@example.com', 'sabrina123', 36),
+('Thiago Pinto', 'thiago.pinto40@example.com', 'thiago123', 40),
+('Vanessa Araújo', 'vanessa.araujo23@example.com', 'vanessa123', 23);
+
+
+INSERT INTO registroLivro (titulo, autor, genero, total_pag, tempo_leitura, nota, resenha)
+VALUES 
+('Dom Casmurro', 'Machado de Assis', 'Romance', 256, 8, 9, 'Um clássico da literatura brasileira que explora ciúmes e ambiguidade.'),
+('O Pequeno Príncipe', 'Antoine de Saint-Exupéry', 'Fábula', 96, 3, 10, 'História poética e filosófica sobre amor e amizade.'),
+('1984', 'George Orwell', 'Ficção científica', 328, 10, 9, 'Uma poderosa crítica ao totalitarismo e à vigilância.'),
+('A Metamorfose', 'Franz Kafka', 'Ficção', 112, 4, 8, 'Um retrato surreal e angustiante da solidão humana.'),
+('Capitães da Areia', 'Jorge Amado', 'Drama', 280, 9, 9, 'Retrata a vida difícil de meninos de rua em Salvador.'),
+('O Hobbit', 'J.R.R. Tolkien', 'Fantasia', 310, 12, 10, 'Uma jornada épica repleta de aventuras e criaturas mágicas.'),
+('A Culpa é das Estrelas', 'John Green', 'Romance', 288, 7, 8, 'Comovente história de amor entre dois jovens com câncer.'),
+('Memórias Póstumas de Brás Cubas', 'Machado de Assis', 'Realismo', 240, 8, 9, 'Narrativa inovadora e irônica contada por um defunto autor.'),
+('Harry Potter e a Pedra Filosofal', 'J.K. Rowling', 'Fantasia', 264, 9, 10, 'O início da saga mágica que encantou o mundo.'),
+('O Alquimista', 'Paulo Coelho', 'Ficção espiritual', 208, 6, 8, 'Uma parábola sobre seguir os próprios sonhos.'),
+('A Revolução dos Bichos', 'George Orwell', 'Sátira', 152, 5, 9, 'Uma crítica política travestida de fábula animal.'),
+('Orgulho e Preconceito', 'Jane Austen', 'Romance', 432, 13, 10, 'Um retrato elegante e irônico da sociedade inglesa.'),
+('It: A Coisa', 'Stephen King', 'Terror', 1100, 40, 9, 'Terror psicológico e sobrenatural em sua melhor forma.'),
+('O Código Da Vinci', 'Dan Brown', 'Suspense', 480, 15, 8, 'Mistério envolvente com enigmas e simbologia religiosa.'),
+('A Menina que Roubava Livros', 'Markus Zusak', 'Drama', 480, 14, 9, 'Narrativa emocionante ambientada na Segunda Guerra Mundial.'),
+('O Morro dos Ventos Uivantes', 'Emily Brontë', 'Romance gótico', 416, 12, 8, 'Uma história intensa de amor e vingança.'),
+('Percy Jackson e o Ladrão de Raios', 'Rick Riordan', 'Fantasia', 400, 11, 9, 'Uma aventura moderna com deuses gregos e heróis adolescentes.'),
+('As Crônicas de Nárnia', 'C.S. Lewis', 'Fantasia', 768, 20, 10, 'Clássico da literatura fantástica e alegórica.'),
+('Ensaio sobre a Cegueira', 'José Saramago', 'Ficção', 312, 10, 9, 'Uma poderosa alegoria sobre a perda da humanidade.'),
+('O Senhor dos Anéis: A Sociedade do Anel', 'J.R.R. Tolkien', 'Fantasia', 576, 18, 10, 'Primeiro volume da saga épica da Terra-média.'),
+('O Velho e o Mar', 'Ernest Hemingway', 'Ficção', 136, 4, 9, 'Uma poderosa metáfora sobre coragem e perseverança.'),
+('Cem Anos de Solidão', 'Gabriel García Márquez', 'Realismo mágico', 448, 14, 10, 'Uma saga familiar marcada por amores, tragédias e destino.'),
+('O Nome do Vento', 'Patrick Rothfuss', 'Fantasia', 656, 20, 10, 'História fascinante sobre o surgimento de um herói lendário.'),
+('O Silmarillion', 'J.R.R. Tolkien', 'Fantasia', 480, 17, 9, 'O mito fundacional da Terra-média, repleto de lendas e deuses.'),
+('O Sol é para Todos', 'Harper Lee', 'Drama', 336, 9, 10, 'Um retrato profundo da injustiça racial e da empatia humana.'),
+('Admirável Mundo Novo', 'Aldous Huxley', 'Ficção científica', 288, 8, 9, 'Uma crítica sombria à sociedade tecnológica e controlada.'),
+('O Conto da Aia', 'Margaret Atwood', 'Distopia', 368, 10, 9, 'Um futuro opressor onde as mulheres perdem sua liberdade.'),
+('A Sombra do Vento', 'Carlos Ruiz Zafón', 'Mistério', 504, 13, 10, 'Um suspense literário ambientado na Barcelona pós-guerra.'),
+('O Caçador de Pipas', 'Khaled Hosseini', 'Drama', 372, 11, 9, 'História emocionante de amizade, culpa e redenção no Afeganistão.'),
+('O Psicopata Americano', 'Bret Easton Ellis', 'Suspense', 416, 12, 8, 'Retrato perturbador da superficialidade e violência dos anos 80.');
