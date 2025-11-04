@@ -165,32 +165,32 @@ app.post("/receita", async (req, res) => {
   }
 });
 
-//FAVORITOS
-// app.get("/favorito", async (req, res) => {
-//   try {
-//     const [results] = await pool.query("SELECT * FROM favorito");
-//     res.send(results);
-//   } catch (error) {
-//     console.log(error);
-//   }
-// });
-
-// app.post("/favorito", async (req, res) => {
-//   try {
-//     const { body } = req;
-//     const [results] = await pool.query(
-//       "INSERT INTO favorito(receita_id, user_id) VALUES(?, ?)",
-//       [body.receita_id, body.user_id]
-//     );
-//     const [favoritoCriado] = await pool.query(
-//       "SELECT * FROM favorito WHERE receita_id=? and user_id=?",
-//      [body.receita_id, body.user_id]
-//     );
-//     res.status(201).json(favoritoCriado);
-//   } catch (error) {
-//     console.log(error);
-//   }
-// });
+// FAVORITOS
+app.get("/favorito", async (req, res) => {
+  try {
+    const [results] = await pool.query("SELECT * FROM favorito");
+    res.send(results);
+  } catch (error) {
+    console.log(error);
+  }
+});
+// 
+app.post("/favorito", async (req, res) => {
+  try {
+    const { body } = req;
+    const [results] = await pool.query(
+      "INSERT INTO favorito(receita_id, user_id) VALUES(?, ?)",
+      [body.receita_id, body.user_id]
+    );
+    const [favoritoCriado] = await pool.query(
+      "SELECT * FROM favorito WHERE receita_id=? and user_id=?",
+     [body.receita_id, body.user_id]
+    );
+    res.status(201).json(favoritoCriado);
+  } catch (error) {
+    console.log(error);
+  }
+});
 
 app.listen(3000, () => {
   console.log(`Servidor rodando na porta: 3000`);
