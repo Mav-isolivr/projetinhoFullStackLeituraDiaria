@@ -37,10 +37,11 @@ app.post("/user", async (req, res) =>{
 
         const [usuarioCriado] = await pool.query("SELECT * FROM usuario WHERE id_usuario=?", results.insertId);
 
-        return res.status(201).json(usuarioCriado);
+        return res.status(201).json({message: "Usuário criado com sucerro!"}, usuarioCriado);
         
     } catch (error) {
         console.log(error);
+        return res.status(404).json({message: "Erro ao tentar criar usuário"}, error)
     }
 });
 
@@ -49,7 +50,7 @@ app.put("/user/:id", async (req, res) => {
     try {
         const {id} = req.params;
         const {body} = req;
-        const [results] = await pool.query("UPDATE usuario SET `nome` = ?, `senha` = ? WHERE id_usuario=?", [body.nome, body.senha, id]);
+        const [results] = await pool.query("UPDATE usuario SET `nome`=?, `email`=?, `senha`=? WHERE id_usuario=?", [body.nome, body.email, body.senha, id]);
         res.status(200).send("Usuário atualizado com sucesso!", results)
     } catch (error) {
         console.log(error);
@@ -71,21 +72,22 @@ app.delete("/user/:id", async (req, res) =>{
 // LOGIN DE USUÁRIO
 app.post("/loginUser", async(req,res) =>{
     try {
+        console.log("Body recebido:", req.body);
         const {body} = req;
-        const [usuario] = await pool.query("SELECT * FROM usuario WHERE nome=?, email=?, senha=?", 
-            [body.nome, body.email, body.senha]
+        const [usuario] = await pool.query("SELECT * FROM usuario WHERE email=? and senha=?", 
+            [ body.email, body.senha]
         );
 
-        if(usuario.length > 0){
+        if(usuario.length > 0){ //VERIFICAR PQ O REQUERIMENTO NÃO PASSA 
             return res.status(200).json({
                 message: "Usuário logado com sucesso!",
                 dados: usuario,
             })
-        } else{
-            return res.status(404).send("Não foi possível conectar a sua conta, email ou senha incorretos, verifique novamente os dados")
-            }
+        }   
     } catch (error) {
         console.log(error)
+        return res.status(404).send("Não foi possível conectar a sua conta, email ou senha incorretos, verifique novamente os dados")
+        
     }
 })
 
@@ -103,15 +105,19 @@ app.post("/registrar", async (req, res) => {
       results.insertId
     );
 
-    return res.status(201).json(registroCriado);
+    return res.status(201).json({message:"Registro criado com sucesso"},registroCriado);
   } catch (error) {
     console.log(error);
   }
 });
 
-// BUSCAR LIVRO
+// FILTRAR LIVRO
+app.get("/filtrar", async(req, res) =>{
 
+})
 
-
+app.listen(3000, () => {
+    console.log(`Servidor rodando na porta: 3000`);
+  });
 
 

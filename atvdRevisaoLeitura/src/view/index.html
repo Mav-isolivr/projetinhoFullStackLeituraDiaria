@@ -38,9 +38,130 @@
         <button class="btn btn-outline-success" type="submit">Procurar</button>
       </form>
     </div>
+
+    
   </div>
 </nav>
+
+  <!-- <div class="Cadastrar"> -->
+    <!-- <form> -->
+      <!-- <div class="mb-3"> -->
+        <!-- <div class="mb-3"> -->
+          <!-- <label for="exampleInputName1" class="form-label">Nome</label> -->
+          <!-- <input type="text" class="form-control" id="nomeUser" aria-describedby="nomeHelp"> -->
+        <!-- </div> -->
+        <!-- <label for="exampleInputEmail1" class="form-label">Email</label> -->
+        <!-- <input type="email" class="form-control" id="emailUser" aria-describedby="emailHelp"> -->
+      <!-- </div> -->
+      <!-- <div class="mb-3"> -->
+        <!-- <label for="exampleInputPassword1" class="form-label">Senha</label> -->
+        <!-- <input type="password" class="form-control" id="senhaUser"> -->
+      <!-- </div> -->
+      <!-- <div class="mb-3"> -->
+        <!-- <label for="exampleInputAge1" class="form-label">Sua Idade</label> -->
+        <!-- <input type="number" class="form-control" id="idadeUser" aria-describedby="emailHelp"> -->
+      <!-- </div> -->
+      <!-- <button type="submit" class="btn btn-primary">Cadastrar</button> -->
+    <!-- </form> -->
+  <!-- </div> -->
+
+
+  <div class="registrar">
+    <div class="mb-3">
+  <label for="formGroupExampleInput" class="form-label">Título do Livro</label>
+  <input type="text" class="form-control" id="tituloResg" placeholder="insira o nome do livro">
     </div>
 
+    <div class="mb-3">
+      <label for="formGroupExampleInput" class="form-label">Autor</label>
+      <input type="text" class="form-control" id="autorResg" placeholder="insira o nome do autor">
+    </div>
+
+    <div class="mb-3">
+      <label for="formGroupExampleInput" class="form-label">Gênero</label>
+      <input type="text" class="form-control" id="generoResg" placeholder="insira o gênero literario do livro">
+    </div>
+
+    <div class="mb-3">
+      <label for="formGroupExampleInput" class="form-label">Total de páginas</label>
+      <input type="number" class="form-control" id="total_pagResg" placeholder="ex:200">
+    </div>
+
+    <div class="mb-3">
+      <label for="formGroupExampleInput" class="form-label">Tempo de Leitura</label>
+      <input type="number" class="form-control" id="tempo_leituraRegs" placeholder="ex:9h">
+    </div>
+
+    <div class="col-md-3">
+      <label for="validationCustom04" class="form-label">Selecione sua nota</label>
+      <select class="form-select" id="notaRegs" required>
+        <option selected value="">0</option>
+        <option selected value="">1</option>
+        <option selected value="">2</option>
+        <option selected value="">3</option>
+        <option selected value="">4</option>
+        <option selected value="">5</option>
+        <option selected value="">6</option>
+        <option selected value="">7</option>
+        <option selected value="">8</option>
+        <option selected value="">9</option>
+        <option selected value="">10</option>
+      </select>
+
+      <div class="mb-3">
+        <label for="exampleFormControlTextarea1" class="form-label">Resenha</label>
+        <textarea class="form-control" id="resenhaRegs" rows="3"></textarea>
+      </div>
+
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary mb-3">Registrar livro</button>
+      </div>
+
+     </div>
+      
+  
+  </div>
+
+
+
+
+    </div>
+
+
+
 </body>
+<script>
+  document.getElementById("Cadastrar").addEventListener("submit", function(event){
+    const titulo = document.getElementById("tituloResg").value;
+    const autor = document.getElementById("autorResg").value;
+    const genero = document.getElementById("generoResg").value;
+    const total_pag = document.getElementById("total_pagResg").value;
+    const tempo_leitura = document.getElementById("tempo_leituraRegs").value;
+    const nota = document.getElementById("notaRegs").value;
+    const resenha = document.getElementById("resenhaRegs").value;
+
+    const endpoint = "http://localhost:3000/registrar";
+
+    fetch(endpoin, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        titulo: titulo,
+        autor: autor,
+        genero: genero,
+        total_pag: total_pag,
+        tempo_leitura: tempo_leitura,
+        nota: nota,
+        resenha: resenha
+      })
+    })
+    .then(response => response.json())
+    .then(data=>{
+      alert("Usuário cadastrado com sucesso!");
+    })
+    .catch(error => console.log("Error: ", error))
+  })
+</script>
 </html>
